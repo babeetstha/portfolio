@@ -1,23 +1,24 @@
 import { useRef, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
-import * as THREE from 'three'
+
+function createParticleData(count) {
+  const positions = new Float32Array(count * 3)
+  const velocities = new Float32Array(count * 3)
+  for (let i = 0; i < count; i++) {
+    positions[i * 3] = (Math.random() - 0.5) * 100
+    positions[i * 3 + 1] = Math.random() * 30
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 100
+    velocities[i * 3] = (Math.random() - 0.5) * 0.02
+    velocities[i * 3 + 1] = Math.random() * 0.03 + 0.01
+    velocities[i * 3 + 2] = (Math.random() - 0.5) * 0.02
+  }
+  return { positions, velocities }
+}
 
 export default function Particles({ count = 300 }) {
   const mesh = useRef()
 
-  const { positions, velocities } = useMemo(() => {
-    const positions = new Float32Array(count * 3)
-    const velocities = new Float32Array(count * 3)
-    for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 100
-      positions[i * 3 + 1] = Math.random() * 30
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 100
-      velocities[i * 3] = (Math.random() - 0.5) * 0.02
-      velocities[i * 3 + 1] = Math.random() * 0.03 + 0.01
-      velocities[i * 3 + 2] = (Math.random() - 0.5) * 0.02
-    }
-    return { positions, velocities }
-  }, [count])
+  const { positions, velocities } = useMemo(() => createParticleData(count), [count])
 
   useFrame(() => {
     if (!mesh.current) return
