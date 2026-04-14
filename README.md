@@ -1,16 +1,50 @@
-# React + Vite
+# Babit Shrestha — 3D Interactive Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A fully interactive 3D developer portfolio built with React, Three.js, and React Three Fiber.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **6 navigable 3D zones**: About, Skills, Experience, Projects, Contact, and a hidden Secret Room
+- **Third-person character controller**: WASD movement + mouse look (pointer lock)
+- **Mini-game**: Collect 5 golden Data Cubes scattered across the map to unlock the Secret Room
+- **HUD**: Zone name display, data cube counter, and controls cheatsheet
+- **Minimap**: Real-time player position and zone labels
+- **Loading screen**: Animated progress bar intro
+- **Mobile fallback**: Static portfolio view for small screens
+- **Post-processing**: Bloom glow effect via `@react-three/postprocessing`
 
-## React Compiler
+## Controls
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Key | Action |
+|-----|--------|
+| W / ↑ | Move forward |
+| S / ↓ | Move backward |
+| A / ← | Strafe left |
+| D / → | Strafe right |
+| Mouse | Look around (click canvas to lock) |
+| E | Interact with objects |
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- [React](https://react.dev/) + [Vite](https://vitejs.dev/)
+- [Three.js](https://threejs.org/) via [@react-three/fiber](https://docs.pmnd.rs/react-three-fiber)
+- [@react-three/drei](https://github.com/pmndrs/drei) — helpers (Grid, Stars, Float, Text, …)
+- [@react-three/postprocessing](https://github.com/pmndrs/react-postprocessing) — Bloom
+- [Tailwind CSS](https://tailwindcss.com/) — UI styling
+- [Framer Motion](https://www.framer.com/motion/) — animations
+- [Zustand](https://github.com/pmndrs/zustand) — global state
+
+## Getting Started
+
+```bash
+npm install
+npm run dev      # development server
+npm run build    # production build
+npm run preview  # preview production build
+```
+
+## Portfolio Owner
+
+**Babit Shrestha** — Software Engineer (SQL · ETL · Backend)  
+📍 Kathmandu, Nepal  
+🔗 [github.com/babeetstha](https://github.com/babeetstha)
