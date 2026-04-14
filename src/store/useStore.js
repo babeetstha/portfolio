@@ -5,7 +5,13 @@ const useStore = create((set) => ({
   setCurrentZone: (zone) => set({ currentZone: zone }),
   
   dataCubesCollected: 0,
-  collectDataCube: () => set((state) => ({ dataCubesCollected: state.dataCubesCollected + 1 })),
+  collectDataCube: () => set((state) => {
+    const newCount = state.dataCubesCollected + 1
+    return {
+      dataCubesCollected: newCount,
+      secretRoomUnlocked: state.secretRoomUnlocked || newCount >= 5,
+    }
+  }),
   
   secretRoomUnlocked: false,
   unlockSecretRoom: () => set({ secretRoomUnlocked: true }),

@@ -14,7 +14,7 @@ const CUBE_POSITIONS = [
 function DataCube({ position, index }) {
   const meshRef = useRef()
   const [collected, setCollected] = useState(false)
-  const { collectDataCube, dataCubesCollected, unlockSecretRoom } = useStore()
+  const collectDataCube = useStore((s) => s.collectDataCube)
 
   useFrame((_, delta) => {
     if (meshRef.current && !collected) {
@@ -28,9 +28,6 @@ function DataCube({ position, index }) {
     if (!collected) {
       setCollected(true)
       collectDataCube()
-      if (dataCubesCollected + 1 >= 5) {
-        unlockSecretRoom()
-      }
     }
   }
 

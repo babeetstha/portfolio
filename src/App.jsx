@@ -4,13 +4,9 @@ import LoadingScreen from './ui/LoadingScreen'
 import MobileFallback from './ui/MobileFallback'
 import Scene from './scenes/Scene'
 
-function useIsMobile() {
-  return window.innerWidth < 768
-}
-
 export default function App() {
   const [loaded, setLoaded] = useState(false)
-  const isMobile = useIsMobile()
+  const isMobile = window.innerWidth < 768
 
   const handleLoadComplete = useCallback(() => {
     setLoaded(true)
